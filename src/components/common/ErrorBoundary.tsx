@@ -42,7 +42,7 @@ export class ErrorBoundary extends Component<Props, State> {
             </p>
             <button
               onClick={this.handleReset}
-              className="btn-base btn-primary-style inline-flex items-center gap-2 cursor-pointer"
+              className="bg-forest text-white hover:bg-primary-green px-5 py-2.5 rounded-full text-sm font-semibold transition-colors inline-flex items-center gap-2 cursor-pointer"
             >
               <RefreshCw className="w-4 h-4" />
               <span>Return to Homepage</span>

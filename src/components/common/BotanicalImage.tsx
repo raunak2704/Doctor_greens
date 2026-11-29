@@ -5,6 +5,7 @@ import { cn } from '../../utils/cn';
 export interface BotanicalImageProps extends React.ImgHTMLAttributes<HTMLImageElement> {
   fallbackLabel?: string;
   containerClassName?: string;
+  imageFit?: 'cover' | 'contain';
 }
 
 export const BotanicalImage: React.FC<BotanicalImageProps> = ({
@@ -13,6 +14,7 @@ export const BotanicalImage: React.FC<BotanicalImageProps> = ({
   className = '',
   containerClassName = '',
   fallbackLabel = 'Doctor Greens Botanical Visual',
+  imageFit = 'cover',
   ...props
 }) => {
   const [hasError, setHasError] = useState(false);
@@ -43,7 +45,8 @@ export const BotanicalImage: React.FC<BotanicalImageProps> = ({
           onLoad={() => setIsLoaded(true)}
           onError={() => setHasError(true)}
           className={cn(
-            'w-full h-full object-cover transition-opacity duration-300',
+            'w-full h-full transition-opacity duration-300',
+            imageFit === 'contain' ? 'object-contain' : 'object-cover',
             isLoaded ? 'opacity-100' : 'opacity-0',
             className
           )}

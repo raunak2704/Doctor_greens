@@ -1,8 +1,9 @@
 export * from './HeroSection';
-export * from './BrandIntroSection';
+export * from './TrustStripSection';
+export * from './WhyChooseUsSection';
 export * from './FeaturedProductSection';
-export * from './BotanicalEditorialSection';
-export * from './BrandValuesSection';
+export * from './DailyTimelineSection';
 export * from './QualityInfoSection';
+export * from './FaqPreviewSection';
+export * from './DisclaimerSection';
 export * from './FinalCtaSection';
-

@@ -6,21 +6,24 @@ export const MAIN_NAV_ITEMS: readonly NavItem[] = [
   { label: 'Shop', path: ROUTES.SHOP },
   { label: 'About', path: ROUTES.ABOUT },
   { label: 'Benefits', path: ROUTES.BENEFITS },
-  { label: 'Certifications', path: ROUTES.CERTIFICATIONS },
+  { label: 'Certificates', path: ROUTES.CERTIFICATIONS },
+  { label: 'FAQs', path: ROUTES.FAQS },
   { label: 'Contact', path: ROUTES.CONTACT },
 ];
 
 export const FOOTER_NAV_ITEMS: readonly NavItem[] = [
   { label: 'Shop', path: ROUTES.SHOP },
-  { label: 'Moringa Leaf Tablets', path: ROUTES.PRODUCT_MORINGA },
-  { label: 'Benefits', path: ROUTES.BENEFITS },
-  { label: 'Certifications', path: ROUTES.CERTIFICATIONS },
+  { label: 'Moringa Tablets', path: ROUTES.PRODUCT_MORINGA },
   { label: 'About Us', path: ROUTES.ABOUT },
-  { label: 'Contact & Support', path: ROUTES.CONTACT },
+  { label: 'Benefits & Articles', path: ROUTES.BENEFITS },
+  { label: 'Certificates', path: ROUTES.CERTIFICATIONS },
+  { label: 'FAQs', path: ROUTES.FAQS },
+  { label: 'Contact Us', path: ROUTES.CONTACT },
 ];
 
 export const FOOTER_LEGAL_ITEMS: readonly NavItem[] = [
-  { label: 'Shipping & Returns', path: ROUTES.SHIPPING_RETURNS },
+  { label: 'Shipping & Delivery Policy', path: ROUTES.SHIPPING_RETURNS },
+  { label: 'Returns & Refund Policy', path: ROUTES.RETURNS_REFUND },
   { label: 'Privacy Policy', path: ROUTES.PRIVACY_POLICY },
-  { label: 'Terms of Service', path: ROUTES.TERMS_OF_SERVICE },
+  { label: 'Terms & Conditions', path: ROUTES.TERMS_OF_SERVICE },
 ];
