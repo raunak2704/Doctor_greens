@@ -1,0 +1,133 @@
+/**
+ * DOCTOR GREENS DESIGN SYSTEM TOKENS — PHASE 1
+ * Brand: Doctor Greens (Indian Plant-Based Wellness & Moringa)
+ * Reference: https://doctorgreens.in/
+ */
+
+:root {
+  /* =========================================================================
+     1. BRAND CORE PALETTE
+     ========================================================================= */
+  --color-forest: #173E2C;
+  --color-forest-dark: #0E281C;
+  --color-forest-light: #20533B;
+  --color-primary-green: #39734C;
+  --color-primary-green-hover: #2E5C3D;
+  --color-sage: #A9C58B;
+  --color-sage-light: #E7EFE1;
+  --color-sage-dark: #7F9F60;
+  --color-cream: #F4EFE3;
+  --color-cream-surface: #FAF7F0;
+  --color-cream-dark: #E7DFC9;
+  --color-charcoal: #292D29;
+  --color-charcoal-muted: #575D56;
+  --color-charcoal-light: #7E867C;
+  --color-white: #FFFFFF;
+
+  /* =========================================================================
+     2. SEMANTIC DESIGN TOKENS
+     ========================================================================= */
+  --color-bg-primary: var(--color-cream);
+  --color-bg-secondary: var(--color-cream-surface);
+  --color-surface: var(--color-white);
+  --color-surface-muted: var(--color-cream-surface);
+  --color-surface-forest: var(--color-forest);
+
+  --color-text-primary: var(--color-charcoal);
+  --color-text-secondary: var(--color-charcoal-muted);
+  --color-text-muted: var(--color-charcoal-light);
+  --color-text-inverse: var(--color-white);
+  --color-text-brand: var(--color-forest);
+
+  --color-action-primary: var(--color-forest);
+  --color-action-primary-hover: var(--color-primary-green);
+  --color-action-primary-active: var(--color-forest-dark);
+  --color-action-secondary: var(--color-sage);
+  --color-action-secondary-hover: var(--color-sage-dark);
+
+  --color-border: rgba(23, 62, 44, 0.12);
+  --color-border-subtle: rgba(23, 62, 44, 0.08);
+  --color-border-strong: rgba(23, 62, 44, 0.24);
+
+  --color-success: #2E6B44;
+  --color-success-bg: #E7EFE1;
+  --color-error: #9B2C2C;
+  --color-error-bg: #FDF2F2;
+  --color-focus: var(--color-primary-green);
+
+  /* =========================================================================
+     3. TYPOGRAPHY SCALES
+     ========================================================================= */
+  --font-serif: 'Cormorant Garamond', Georgia, Cambria, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Fluid Editorial Scale using clamp() */
+  --text-display: clamp(2.5rem, 4.5vw + 1rem, 4.25rem);
+  --text-h1: clamp(2rem, 3vw + 0.8rem, 3.25rem);
+  --text-h2: clamp(1.625rem, 2.25vw + 0.5rem, 2.375rem);
+  --text-h3: clamp(1.25rem, 1.5vw + 0.35rem, 1.75rem);
+  --text-h4: clamp(1.125rem, 1vw + 0.25rem, 1.375rem);
+
+  --text-body-lg: 1.125rem;
+  --text-body-reg: 1rem;
+  --text-body-sm: 0.875rem;
+  --text-label: 0.75rem;
+
+  --leading-tight: 1.15;
+  --leading-snug: 1.3;
+  --leading-normal: 1.6;
+  --leading-relaxed: 1.75;
+
+  /* =========================================================================
+     4. SPACING & CONTAINER SCALES
+     ========================================================================= */
+  --space-0-5: 0.125rem; /* 2px */
+  --space-1: 0.25rem;    /* 4px */
+  --space-2: 0.5rem;     /* 8px */
+  --space-3: 0.75rem;    /* 12px */
+  --space-4: 1rem;       /* 16px */
+  --space-5: 1.25rem;    /* 20px */
+  --space-6: 1.5rem;     /* 24px */
+  --space-8: 2rem;       /* 32px */
+  --space-10: 2.5rem;    /* 40px */
+  --space-12: 3rem;      /* 48px */
+  --space-16: 4rem;      /* 64px */
+  --space-20: 5rem;      /* 80px */
+  --space-24: 6rem;      /* 96px */
+
+  --section-spacing: clamp(3rem, 6vw, 6rem);
+  --section-spacing-compact: clamp(2rem, 4vw, 4rem);
+
+  /* Content Widths */
+  --container-narrow: 48rem;   /* 768px */
+  --container-standard: 80rem; /* 1280px */
+  --container-wide: 90rem;     /* 1440px */
+
+  /* =========================================================================
+     5. BORDER RADII (Restrained & Elegant — not overly bubbly)
+     ========================================================================= */
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+  --radius-2xl: 20px;
+  --radius-pill: 9999px;
+
+  /* =========================================================================
+     6. SHADOWS & ELEVATION (Botanical Organic Depth)
+     ========================================================================= */
+  --shadow-none: none;
+  --shadow-subtle: 0 1px 3px 0 rgba(23, 62, 44, 0.05);
+  --shadow-card: 0 4px 14px -2px rgba(23, 62, 44, 0.06), 0 2px 4px -2px rgba(23, 62, 44, 0.03);
+  --shadow-dropdown: 0 10px 25px -5px rgba(23, 62, 44, 0.10), 0 8px 10px -6px rgba(23, 62, 44, 0.04);
+  --shadow-drawer: -4px 0 24px 0 rgba(23, 62, 44, 0.12);
+
+  /* =========================================================================
+     7. TRANSITION DURATIONS & EASINGS
+     ========================================================================= */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-standard: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-smooth: 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
