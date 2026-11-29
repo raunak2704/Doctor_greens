@@ -28,7 +28,10 @@ const TRUST_ITEMS = [
 
 export const TrustStripSection: React.FC = () => {
   return (
-    <section className="py-6 sm:py-8 bg-forest text-cream border-b border-forest-light">
+    <section
+      id="home-trust-strip"
+      className="py-6 sm:py-8 bg-forest text-cream border-b border-forest-light"
+    >
       <Container width="wide">
         <Reveal>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">

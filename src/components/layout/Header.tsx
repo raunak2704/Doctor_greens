@@ -6,7 +6,7 @@ import { ROUTES } from '../../routes/paths';
 import { BRAND_DATA } from '../../data/brand';
 import { IconButton } from '../ui/IconButton';
 import { useAuth, useCart } from '../../context';
-import doctorGreensLogo from '../../assets/images/doctor-greens-logo.webp';
+import doctorGreensLogo from '../../assets/images/doctor-greens-logo-transparent.png';
 
 export const Header: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -67,17 +67,17 @@ export const Header: React.FC = () => {
       {/* Main Header */}
       <header className="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-forest/10 transition-colors">
         <div className="container-wide">
-          <div className="flex items-center justify-between h-20 gap-3 lg:gap-4">
+          <div className="flex items-center justify-between h-[68px] lg:h-[84px] gap-3 lg:gap-4">
             {/* Client Brand Logo */}
             <Link
               to={ROUTES.HOME}
-              className="flex items-center gap-2.5 text-forest transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-green focus-visible:ring-offset-2 rounded-xs shrink-0"
+              className="flex items-center text-forest transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-green focus-visible:ring-offset-2 rounded-xs shrink-0"
               aria-label="Doctor Greens — Return to homepage"
             >
               <img
                 src={doctorGreensLogo}
                 alt="Doctor Greens logo"
-                className="h-10 sm:h-11 w-auto object-contain mix-blend-multiply"
+                className="h-11 lg:h-14 w-auto object-contain"
               />
             </Link>
 
@@ -178,7 +178,7 @@ export const Header: React.FC = () => {
               <img
                 src={doctorGreensLogo}
                 alt="Doctor Greens logo"
-                className="h-9 w-auto object-contain mix-blend-multiply"
+                className="h-10 w-auto object-contain"
               />
 
               <button

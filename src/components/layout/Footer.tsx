@@ -12,7 +12,7 @@ const CURRENT_YEAR = new Date().getFullYear();
 export const Footer: React.FC = () => {
   return (
     <footer className="bg-forest text-cream border-t border-forest-light mt-auto" aria-label="Site Footer">
-      <div className="container-wide py-14 lg:py-16">
+      <div className="container-wide pt-14 lg:pt-16 pb-24 sm:pb-20">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12">
           {/* Brand Identity & Social */}
           <div className="flex flex-col gap-4">
