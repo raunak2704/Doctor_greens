@@ -5,6 +5,7 @@ import {
   TrustStripSection,
   WhyChooseUsSection,
   FeaturedProductSection,
+  LeafToRoutineSection,
   DailyTimelineSection,
   QualityInfoSection,
   FaqPreviewSection,
@@ -24,6 +25,7 @@ export const HomePage: React.FC = () => {
       <TrustStripSection />
       <WhyChooseUsSection />
       <FeaturedProductSection />
+      <LeafToRoutineSection />
       <DailyTimelineSection />
       <QualityInfoSection />
       <FaqPreviewSection />

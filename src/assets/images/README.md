@@ -12,3 +12,4 @@ Local client assets downloaded from https://doctorgreens.in/ (largest available 
 - `banner-desktop.png` (1920×650) — Desktop banner downloaded from live site
 - `banner-mobile.png` (1080×800) — Mobile banner downloaded from live site
 - `moringa-leaves.jpg` (1864×1704) — *Moringa oleifera* leaves photograph by Salil Kumar Mukherjee, Wikimedia Commons (`https://commons.wikimedia.org/wiki/File:Moringa_leaves.jpg`), CC BY-SA 4.0
+- `moringa-tree.jpg` (2000×1331, resized from 4592×3056) — *Drumstick tree (Moringa oleifera)* photograph by Crops for the Future, Wikimedia Commons (`https://commons.wikimedia.org/wiki/File:Drumstick_tree_(Moringa_oleifera).jpg`), CC BY-SA 3.0

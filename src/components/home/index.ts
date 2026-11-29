@@ -2,6 +2,7 @@ export * from './HeroSection';
 export * from './TrustStripSection';
 export * from './WhyChooseUsSection';
 export * from './FeaturedProductSection';
+export * from './LeafToRoutineSection';
 export * from './DailyTimelineSection';
 export * from './QualityInfoSection';
 export * from './FaqPreviewSection';

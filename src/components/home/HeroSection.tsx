@@ -1,12 +1,11 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowRight, Leaf, ShoppingBag, Zap } from 'lucide-react';
 import { useMotionValue, useReducedMotion, useSpring } from 'framer-motion';
 import { Container } from '../ui/Container';
 import { Button } from '../ui/Button';
 import { Badge } from '../ui/Badge';
-import { BotanicalImage } from '../common/BotanicalImage';
-import { ParallaxLeaflet, TiltCard3D } from '../common/Motion3D';
+import { ParallaxLeaflet } from '../common/Motion3D';
 import { MORINGA_TABLETS_PRODUCT } from '../../data/products';
 import { formatINR } from '../../utils/formatters';
 import { useCart } from '../../context';
@@ -48,9 +47,38 @@ export const HeroSection: React.FC = () => {
   const { addItem } = useCart();
   const navigate = useNavigate();
   const [added, setAdded] = useState(false);
+  const [bottleZoomed, setBottleZoomed] = useState(false);
+  const bottleFrameRef = useRef<HTMLDivElement>(null);
+  const bottleImgRef = useRef<HTMLImageElement>(null);
 
   const prefersReducedMotion = useReducedMotion();
   const canHoverTilt = useSupportsHoverTilt();
+
+  const updateZoomOrigin = (e: React.PointerEvent<HTMLDivElement>) => {
+    const frame = bottleFrameRef.current;
+    const img = bottleImgRef.current;
+    if (!frame || !img) return;
+    const rect = frame.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const xPct = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+    const yPct = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
+    img.style.transformOrigin = `${xPct.toFixed(1)}% ${yPct.toFixed(1)}%`;
+  };
+
+  const handleBottlePointerEnter = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (prefersReducedMotion || !canHoverTilt || e.pointerType !== 'mouse') return;
+    updateZoomOrigin(e);
+    setBottleZoomed(true);
+  };
+
+  const handleBottlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (prefersReducedMotion || !canHoverTilt || e.pointerType !== 'mouse') return;
+    updateZoomOrigin(e);
+  };
+
+  const handleBottlePointerLeave = () => {
+    setBottleZoomed(false);
+  };
 
   const heroPointerX = useMotionValue(0);
   const heroPointerY = useMotionValue(0);
@@ -139,21 +167,28 @@ export const HeroSection: React.FC = () => {
           {/* Bottle Visual — Shown first on mobile/tablet so bottle + headline + price appear together early */}
           <div className="lg:col-span-5 order-first lg:order-last w-full">
             <div className="relative mx-auto w-[280px] sm:w-[300px] md:w-[360px] lg:w-full lg:max-w-[440px]">
-              <TiltCard3D
-                maxTiltDeg={7.5}
-                enableSheen
-                enableLayeredDepth
-                gentleFloatOnTouch
-                className="rounded-2xl"
+              <div
+                ref={bottleFrameRef}
+                onPointerEnter={handleBottlePointerEnter}
+                onPointerMove={handleBottlePointerMove}
+                onPointerLeave={handleBottlePointerLeave}
+                className="relative aspect-square rounded-2xl overflow-hidden bg-cream-surface border border-forest/10 shadow-card"
               >
-                <BotanicalImage
+                <img
+                  ref={bottleImgRef}
                   src={product.image}
                   alt={product.imageAlt}
-                  fallbackLabel={product.name}
-                  imageFit="contain"
-                  containerClassName="aspect-square rounded-2xl bg-cream-surface border border-forest/10"
+                  decoding="async"
+                  style={{
+                    transform: !prefersReducedMotion && bottleZoomed ? 'scale(1.12)' : 'scale(1)',
+                    transformOrigin: '50% 50%',
+                    transition: prefersReducedMotion
+                      ? 'none'
+                      : 'transform 500ms cubic-bezier(0.22, 1, 0.36, 1)',
+                  }}
+                  className="w-full h-full object-contain block will-change-transform"
                 />
-              </TiltCard3D>
+              </div>
             </div>
           </div>
 
